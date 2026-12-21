@@ -1,20 +1,5 @@
-Lean (version 4.34.1, arm64-apple-darwin24.6.0, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
-ℹ [8924/8925] Replayed DistanceFields
-info: DistanceFields.lean:394:0: 'DistanceFields.moments' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: DistanceFields.lean:395:0: 'DistanceFields.gram_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: DistanceFields.lean:396:0: 'DistanceFields.collapse' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: DistanceFields.lean:397:0: 'DistanceFields.normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: DistanceFields.lean:398:0: 'DistanceFields.interpolate' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: DistanceFields.lean:399:0: 'DistanceFields.two_sided' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: DistanceFields.lean:400:0: 'Hexagons.data' depends on axioms: [propext]
-info: DistanceFields.lean:401:0: 'Hexagons.radii' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: DistanceFields.lean:402:0: 'Hexagons.cross' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: DistanceFields.lean:403:0: 'Hexagons.internal' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: DistanceFields.lean:461:0: 'DistanceFields.specialization' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: DistanceFields.lean:471:0: 'Hexagons.count' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: DistanceFields.lean:545:0: 'DistanceFields.pencil_real' depends on axioms: [propext, Classical.choice, Quot.sound]
-Build completed successfully (8925 jobs).
-replaying DistanceFields
+$ python3 -I checks/verify_1_hexagons.py
+inputs: 20fccad81766e0d0a67fd78c0caf8a3a03522a5d6bfe1cd46e0aa0e9e1a4871d
 evaluation ranks: 5 5
 cross lengths and counts: {7: 12, 13: 12, 17: 12}
 15 irrational internal squares
@@ -23,6 +8,11 @@ cross lengths and counts: {7: 12, 13: 12, 17: 12}
 n = 5..204: 200 distinct nontrivial square classes of Delta
 no three of the twelve vertices collinear: least determinant 3.357
 cubic control: ranks 5 and 4, all 24 cross-squares rational
+exit status: 0
+wall time: 0 s
+
+$ python3 -I checks/verify_2_sharp.py
+inputs: 20fccad81766e0d0a67fd78c0caf8a3a03522a5d6bfe1cd46e0aa0e9e1a4871d
 r 1 p 17 degree 2 ranks 2 2 weights [1] C 18
 r 2 p 17 degree 3 ranks 5 4 weights [4, 5] C 37
 r 3 p 73 degree 4 ranks 9 7 weights [16, 35, 2] C 882
@@ -43,8 +33,16 @@ k 4 cross-squares 224 rational, defects 1 and 4 , totally real, thinned ranks 5 
 k 5 cross-squares 640 rational, defects 1 and 5 , totally real, thinned ranks 6 to 16
 k 6 cross-squares 1728 rational, defects 1 and 6 , totally real, thinned ranks 7 to 22
 full products with {0,1,2}^(r-k): defects 1 and k for k up to 3 and r up to 4
+exit status: 0
+wall time: 1 s
+
+$ python3 -I checks/verify_3_fields.py
+inputs: 20fccad81766e0d0a67fd78c0caf8a3a03522a5d6bfe1cd46e0aa0e9e1a4871d
 realised x^3-3x+1 - degree 3 defects 1 and 2 - 16 x 4 rational cross-squares, residues ['1/4', '51/4']
 realised x^4-4x^2+2 - degree 4 defects 1 and 3 - 130 x 8 rational cross-squares, residues ['1', '1', '1']
 realised x^2-x-1 - degree 2 defects 1 and 1 - 2 x 2 rational cross-squares, residues ['1']
 rectangles: ranks 4 and 4, cross-squares depend only on ac, bd and the sum of squares
 cubic example: no cross-distance is rational (obstruction modulo 16)
+exit status: 0
+wall time: 0 s
+

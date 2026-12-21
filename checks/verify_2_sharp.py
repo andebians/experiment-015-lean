@@ -3,6 +3,8 @@ from math import prod,isqrt
 from fractions import Fraction as F
 from itertools import combinations,product
 if not __debug__: raise RuntimeError('assertions required')
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # nf.py, also under python3 -I
 from nf import NF, qrow, real_roots
 POLYS={}
 

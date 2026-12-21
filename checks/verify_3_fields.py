@@ -3,6 +3,8 @@ Dixon's rectangles, and the 2-adic obstruction in the cubic example."""
 from fractions import Fraction as Q
 from itertools import product
 from math import isqrt, gcd
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # nf.py, also under python3 -I
 from nf import NF, rank, qrow, real_roots
 if not __debug__: raise RuntimeError('assertions required')
 
