@@ -3,6 +3,8 @@ from math import prod,isqrt
 from fractions import Fraction as F
 from itertools import combinations,product
 if not __debug__: raise RuntimeError('assertions required')
+from nf import NF, qrow, real_roots
+POLYS={}
 
 def prime(p):
     return p>1 and all(p%i for i in range(2,isqrt(p)+1))
@@ -66,6 +68,7 @@ for r in range(1,13):
     Y=[[a*(-1 if i in J else 1) for i,a in zip(I,w)]
        for size in range(3) for J in combinations(I,size)]
     assert rank([row(y) for y in Y])==N-r
+    POLYS[r]=(list(w),C,list(f))
     print('r',r,'p',p,'degree',len(f)-1,'ranks',N-1,N-r,'weights',w,'C',C)
 
 # Products of an active sphere or sign box with free coordinates.
@@ -85,3 +88,44 @@ for d in range(1,9):
             pts.extend(x+z for x in base[1:] for z in Z[1:r-d+1])
             assert rank([row(x) for x in pts])==(r+1)*(r+2)//2-defect
 print('all 35 rank pairs for ambient dimensions 2 through 8 checked')
+
+# The geometry of Section 6 in the number field Q[T]/(F): every cross-square
+# is the predicted rational number, the two defects are 1 and k, the field is
+# totally real, and thinning the sign box reaches every admissible rank.
+for k in range(1,7):
+    w,C,f=POLYS[k]
+    assert real_roots(f)==(k+1,True)
+    K=NF(f); t=K.red([0,1])
+    lam=[K.add(t,K.c(i)) for i in range(1,k+1)]; lami=[K.inv(l) for l in lam]
+    X=[[F(a*int(j==i)) for j in range(k)] for i in range(k) for a in (1,-1)]
+    X+=[[F(3*int(m==i)+4*int(m==j),5) for m in range(k)] for i,j in combinations(range(k),2)]
+    V=[[s*a for s,a in zip(sg,w)] for sg in product([1,-1],repeat=k)]
+    for x in X:
+        for v in V:
+            e=K.c(0)
+            for i in range(k):
+                e=K.add(e,K.sc(x[i]**2,lam[i])); e=K.add(e,K.c(-2*x[i]*v[i]))
+                e=K.add(e,K.sc(F(v[i]**2),lami[i]))
+            assert K.israt(e) and e[0]>0
+            assert e[0]==C+sum((i+1)*x[i]**2 for i in range(k))-2*sum(a*b for a,b in zip(x,v))
+    N=(k+1)*(k+2)//2
+    assert rank([qrow(x) for x in X])==N-1 and rank([qrow(v) for v in V])==N-k
+    base=[V[0]]+[[-V[0][m] if m==i else V[0][m] for m in range(k)] for i in range(k)]
+    cur=list(base); reached={rank([qrow(v) for v in cur])}
+    for v in V:
+        if rank([qrow(u) for u in cur+[v]])>rank([qrow(u) for u in cur]):
+            cur.append(v); reached.add(rank([qrow(u) for u in cur]))
+    assert reached==set(range(k+1,N-k+1))
+    print('k',k,'cross-squares',len(X)*len(V),'rational, defects 1 and',k,', totally real, thinned ranks',k+1,'to',N-k)
+
+# Products with the grid {0,1,2}^(r-k) exactly as in Lemma 5.3.
+for k in range(1,4):
+    X=[[F(a*int(j==i)) for j in range(k)] for i in range(k) for a in (1,-1)]
+    X+=[[F(3*int(m==i)+4*int(m==j),5) for m in range(k)] for i,j in combinations(range(k),2)]
+    V=[list(sg) for sg in product([1,-1],repeat=k)]
+    for r in range(max(2,k),5):
+        Z=[list(z) for z in product([0,1,2],repeat=r-k)]
+        N=(r+1)*(r+2)//2
+        assert rank([qrow(x+z) for x in X for z in Z])==N-1
+        assert rank([qrow(v+z) for v in V for z in Z])==N-k
+print('full products with {0,1,2}^(r-k): defects 1 and k for k up to 3 and r up to 4')

@@ -459,3 +459,87 @@ theorem specialization {t : ℝ} (u : ℚ) (W : Submodule ℚ ℝ) [FiniteDimens
     Submodule.finrank_mono sub⟩
 end DistanceFields
 #print axioms DistanceFields.specialization
+
+namespace Hexagons
+/-- Each of the three cross-values occurs for exactly twelve of the 36 pairs. -/
+theorem count :
+    (Finset.univ.filter fun ij : Fin 6 × Fin 6 => dot (A ij.1) (B ij.2) = 6).card = 12 ∧
+    (Finset.univ.filter fun ij : Fin 6 × Fin 6 => dot (A ij.1) (B ij.2) = 0).card = 12 ∧
+    (Finset.univ.filter fun ij : Fin 6 × Fin 6 => dot (A ij.1) (B ij.2) = -6).card = 12 := by
+  decide +kernel
+end Hexagons
+#print axioms Hexagons.count
+
+namespace DistanceFields
+variable {n : Type} [Fintype n] [DecidableEq n]
+
+/-- Real form of the pencil lemma: if `M₀ + t M₁` is positive semidefinite and
+    `x + i y ≠ 0` lies in the kernel of `M₀ + (a + i b) M₁`, then `b = 0`
+    unless the determinant of the pencil vanishes identically. -/
+theorem pencil_real {M₀ M₁ : Matrix n n ℝ} (h₁ : M₁ᵀ = M₁) {t a b : ℝ}
+    (psd : (M₀ + t • M₁).PosSemidef) {x y : n → ℝ} (hxy : x ≠ 0 ∨ y ≠ 0)
+    (hre : (M₀ + a • M₁) *ᵥ x - b • (M₁ *ᵥ y) = 0)
+    (him : (M₀ + a • M₁) *ᵥ y + b • (M₁ *ᵥ x) = 0)
+    (nz : ∃ u : ℝ, (M₀ + u • M₁).det ≠ 0) : b = 0 := by
+  by_contra hb
+  have hM (u : ℝ) : M₀ + u • M₁ = (M₀ + t • M₁) + (u - t) • M₁ := by
+    rw [sub_smul]; abel
+  generalize hP : M₀ + t • M₁ = P at psd hM
+  have hPt : Pᵀ = P := by simpa using psd.isHermitian.eq
+  have sym (v w : n → ℝ) : v ⬝ᵥ M₁ *ᵥ w = w ⬝ᵥ M₁ *ᵥ v := by
+    rw [dotProduct_mulVec, ← mulVec_transpose, h₁, dotProduct_comm]
+  have symP (v w : n → ℝ) : v ⬝ᵥ P *ᵥ w = w ⬝ᵥ P *ᵥ v := by
+    rw [dotProduct_mulVec, ← mulVec_transpose, hPt, dotProduct_comm]
+  set s := a - t with hs
+  have re' : P *ᵥ x + s • (M₁ *ᵥ x) - b • (M₁ *ᵥ y) = 0 := by
+    rw [← hre, hM a, add_mulVec, smul_mulVec]
+  have im' : P *ᵥ y + s • (M₁ *ᵥ y) + b • (M₁ *ᵥ x) = 0 := by
+    rw [← him, hM a, add_mulVec, smul_mulVec]
+  have e1 : x ⬝ᵥ P *ᵥ x + s * (x ⬝ᵥ M₁ *ᵥ x) - b * (x ⬝ᵥ M₁ *ᵥ y) = 0 := by
+    have := congrArg (fun v => x ⬝ᵥ v) re'
+    simpa [dotProduct_add, dotProduct_sub, dotProduct_smul] using this
+  have e2 : y ⬝ᵥ P *ᵥ y + s * (y ⬝ᵥ M₁ *ᵥ y) + b * (y ⬝ᵥ M₁ *ᵥ x) = 0 := by
+    have := congrArg (fun v => y ⬝ᵥ v) im'
+    simpa [dotProduct_add, dotProduct_smul] using this
+  have e3 : y ⬝ᵥ P *ᵥ x + s * (y ⬝ᵥ M₁ *ᵥ x) - b * (y ⬝ᵥ M₁ *ᵥ y) = 0 := by
+    have := congrArg (fun v => y ⬝ᵥ v) re'
+    simpa [dotProduct_add, dotProduct_sub, dotProduct_smul] using this
+  have e4 : x ⬝ᵥ P *ᵥ y + s * (x ⬝ᵥ M₁ *ᵥ y) + b * (x ⬝ᵥ M₁ *ᵥ x) = 0 := by
+    have := congrArg (fun v => x ⬝ᵥ v) im'
+    simpa [dotProduct_add, dotProduct_smul] using this
+  rw [sym y x] at e2 e3
+  rw [symP y x] at e3
+  have m0 : x ⬝ᵥ M₁ *ᵥ x + y ⬝ᵥ M₁ *ᵥ y = 0 := by
+    have : b * (x ⬝ᵥ M₁ *ᵥ x + y ⬝ᵥ M₁ *ᵥ y) = 0 := by linear_combination e4 - e3
+    exact (mul_eq_zero.mp this).resolve_left hb
+  have px : 0 ≤ x ⬝ᵥ P *ᵥ x := by simpa using psd.dotProduct_mulVec_nonneg x
+  have py : 0 ≤ y ⬝ᵥ P *ᵥ y := by simpa using psd.dotProduct_mulVec_nonneg y
+  have sum0 : x ⬝ᵥ P *ᵥ x + y ⬝ᵥ P *ᵥ y = 0 := by linear_combination e1 + e2 - s * m0
+  have Px : P *ᵥ x = 0 :=
+    (psd.dotProduct_mulVec_zero_iff (x := x)).mp (by simpa using (by linarith : x ⬝ᵥ P *ᵥ x = 0))
+  have Py : P *ᵥ y = 0 :=
+    (psd.dotProduct_mulVec_zero_iff (x := y)).mp (by simpa using (by linarith : y ⬝ᵥ P *ᵥ y = 0))
+  rw [Px, zero_add] at re'
+  rw [Py, zero_add] at im'
+  have pos : s ^ 2 + b ^ 2 ≠ 0 := by positivity
+  have Mx : M₁ *ᵥ x = 0 := by
+    have : (s ^ 2 + b ^ 2) • (M₁ *ᵥ x) = 0 := by
+      have := congrArg₂ (fun v w : n → ℝ => s • v + b • w) re' im'
+      simp only [smul_zero, add_zero] at this
+      rw [← this]; module
+    exact (smul_eq_zero.mp this).resolve_left pos
+  have My : M₁ *ᵥ y = 0 := by
+    have : (s ^ 2 + b ^ 2) • (M₁ *ᵥ y) = 0 := by
+      have := congrArg₂ (fun v w : n → ℝ => s • w - b • v) re' im'
+      simp only [smul_zero, sub_zero] at this
+      rw [← this]; module
+    exact (smul_eq_zero.mp this).resolve_left pos
+  obtain ⟨u, hu⟩ := nz
+  apply hu
+  rw [hM u]
+  apply Matrix.exists_mulVec_eq_zero_iff.mp
+  rcases hxy with h | h
+  · exact ⟨x, h, by rw [add_mulVec, smul_mulVec, Px, Mx, smul_zero, add_zero]⟩
+  · exact ⟨y, h, by rw [add_mulVec, smul_mulVec, Py, My, smul_zero, add_zero]⟩
+end DistanceFields
+#print axioms DistanceFields.pencil_real

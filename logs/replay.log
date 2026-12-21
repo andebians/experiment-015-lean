@@ -1,5 +1,5 @@
 Lean (version 4.34.1, arm64-apple-darwin24.6.0, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
-ℹ [8924/8925] Built DistanceFields (4.9s)
+ℹ [8924/8925] Replayed DistanceFields
 info: DistanceFields.lean:394:0: 'DistanceFields.moments' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: DistanceFields.lean:395:0: 'DistanceFields.gram_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: DistanceFields.lean:396:0: 'DistanceFields.collapse' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -11,6 +11,8 @@ info: DistanceFields.lean:401:0: 'Hexagons.radii' depends on axioms: [propext, C
 info: DistanceFields.lean:402:0: 'Hexagons.cross' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: DistanceFields.lean:403:0: 'Hexagons.internal' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: DistanceFields.lean:461:0: 'DistanceFields.specialization' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DistanceFields.lean:471:0: 'Hexagons.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DistanceFields.lean:545:0: 'DistanceFields.pencil_real' depends on axioms: [propext, Classical.choice, Quot.sound]
 Build completed successfully (8925 jobs).
 replaying DistanceFields
 evaluation ranks: 5 5
@@ -18,6 +20,8 @@ cross lengths and counts: {7: 12, 13: 12, 17: 12}
 15 irrational internal squares
 15 irrational internal squares
 10000 parameters: progression, positivity and factorisation verified
+n = 5..204: 200 distinct nontrivial square classes of Delta
+no three of the twelve vertices collinear: least determinant 3.357
 cubic control: ranks 5 and 4, all 24 cross-squares rational
 r 1 p 17 degree 2 ranks 2 2 weights [1] C 18
 r 2 p 17 degree 3 ranks 5 4 weights [4, 5] C 37
@@ -32,3 +36,15 @@ r 10 p 2521 degree 11 ranks 65 56 weights [210, 828, 1079, 260, 314, 283, 468, 7
 r 11 p 9241 degree 12 ranks 77 67 weights [398, 1012, 3571, 1077, 2869, 2290, 1854, 4241, 2703, 1149, 2219] C 11865510
 r 12 p 9241 degree 13 ranks 90 79 weights [936, 3636, 982, 3338, 353, 2237, 2843, 2178, 3722, 3401, 4605, 1487] C 18010787
 all 35 rank pairs for ambient dimensions 2 through 8 checked
+k 1 cross-squares 4 rational, defects 1 and 1 , totally real, thinned ranks 2 to 2
+k 2 cross-squares 20 rational, defects 1 and 2 , totally real, thinned ranks 3 to 4
+k 3 cross-squares 72 rational, defects 1 and 3 , totally real, thinned ranks 4 to 7
+k 4 cross-squares 224 rational, defects 1 and 4 , totally real, thinned ranks 5 to 11
+k 5 cross-squares 640 rational, defects 1 and 5 , totally real, thinned ranks 6 to 16
+k 6 cross-squares 1728 rational, defects 1 and 6 , totally real, thinned ranks 7 to 22
+full products with {0,1,2}^(r-k): defects 1 and k for k up to 3 and r up to 4
+realised x^3-3x+1 - degree 3 defects 1 and 2 - 16 x 4 rational cross-squares, residues ['1/4', '51/4']
+realised x^4-4x^2+2 - degree 4 defects 1 and 3 - 130 x 8 rational cross-squares, residues ['1', '1', '1']
+realised x^2-x-1 - degree 2 defects 1 and 1 - 2 x 2 rational cross-squares, residues ['1']
+rectangles: ranks 4 and 4, cross-squares depend only on ac, bd and the sum of squares
+cubic example: no cross-distance is rational (obstruction modulo 16)

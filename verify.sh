@@ -8,3 +8,4 @@ lake build DistanceFields
 lake env leanchecker -v DistanceFields
 python3 -B hexagons.py
 python3 -B sharp.py
+python3 -B fields.py

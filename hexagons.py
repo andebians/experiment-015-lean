@@ -60,6 +60,33 @@ for n in range(5,10005):
     assert P==(n*n-4*n+1)*(n*n+4*n+1)*(3*n*n-1)*(n*n-3)>0
     if n==5:assert Q(P,3*16)==D
 print('10000 parameters: progression, positivity and factorisation verified')
+# Distinct fields among small parameters: squarefree class of Delta(n).
+def parity_class(ns):
+    odd={}
+    for n in ns:
+        p=2
+        while p*p<=n:
+            while n%p==0: n//=p; odd[p]=odd.get(p,0)^1
+            p+=1
+        if n>1: odd[n]=odd.get(n,0)^1
+    return frozenset(p for p,e in odd.items() if e)
+classes={parity_class([n*n-4*n+1,n*n+4*n+1,3*n*n-1,n*n-3,3]) for n in range(5,205)}
+assert len(classes)==200 and frozenset() not in classes
+print('n = 5..204: 200 distinct nontrivial square classes of Delta')
+# No three of the twelve vertices are collinear. The proof is in Section 8;
+# this is a numerical control at 60 digits.
+from decimal import Decimal as Dm, getcontext
+getcontext().prec=60
+_s3=Dm(3).sqrt(); _sD=Dm(D).sqrt()
+_R=((169+_sD)/2).sqrt(); _r=((169-_sD)/2).sqrt()
+_c=[Dm(1),_s3/2,Dm(1)/2,Dm(0),-Dm(1)/2,-_s3/2,Dm(-1),-_s3/2,-Dm(1)/2,Dm(0),Dm(1)/2,_s3/2]
+_pt=lambda rad,k:(rad*_c[k%12],rad*_c[(k-3)%12])
+_P=[_pt(_R,2*i) for i in range(6)]+[_pt(_r,2*i+1) for i in range(6)]
+_m=min(abs((b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0])) for a,b,c in combinations(_P,3))
+assert _m>1
+assert all(abs(((p[0]-q[0])**2+(p[1]-q[1])**2).sqrt()-v)<Dm('1e-50')
+           for p in _P[:6] for q in _P[6:] for v in [min([7,13,17],key=lambda v:abs(((p[0]-q[0])**2+(p[1]-q[1])**2).sqrt()-v))])
+print('no three of the twelve vertices collinear: least determinant %.3f' % _m)
 # Cubic example in Q[t]/(t^3-3t^2-2t+1).
 def poly(x):return (Q(x),Q(0),Q(0))
 def add(*args):return tuple(map(sum,zip(*args)))
