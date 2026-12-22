@@ -6,7 +6,7 @@
 set -eu
 cd "$(dirname "$0")"
 export LEAN_NUM_THREADS="${LEAN_NUM_THREADS:-4}"
-for c in checks/verify_1_hexagons.py checks/verify_2_sharp.py checks/verify_3_fields.py; do
+for c in checks/verify_1_hexagons.py checks/verify_2_sharp.py checks/verify_3_fields.py checks/verify_4_cubic.py; do
   echo "== python3 -I $c"
   python3 -I "$c"
 done

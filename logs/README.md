@@ -1,5 +1,9 @@
 # Transcripts
 
+The file v4-verify.txt records the version 4 draft run of SKIP_FETCH=1 sh verify.sh with four Python checks and an incremental Lean build. The numbered files below are retained from version 3 (659dfb2). A fresh run of tools/replay.sh replaces them with logs for the current checkout including the fourth check.
+
+## Version 3 archive
+
 Written by `tools/replay.sh` (one run, on the machine named in `01_environment.txt`); absolute
 paths of that machine are replaced by `<repo>` and `~`. Each file starts with the command and,
 on the next line, the digest of the input files (`inputs: ...`, the SHA-256 of the list of

@@ -7,7 +7,7 @@
 #   03_axioms.txt        lean DistanceFields/Audit.lean: #print axioms and #check of the main
 #                        statements
 #   04_leanchecker.txt   leanchecker on the sixteen modules of the package
-#   05_python_checks.txt the three checks listed in certxiv.json
+#   05_python_checks.txt the four checks listed in certxiv.json
 # Every transcript starts with its command; the next line records the digest of the input files
 # (the SHA-256 of the list of their checksums in 01_environment.txt).
 # Usage: tools/replay.sh, in a clone where `lake exe cache get` has been run.  Needs elan and
@@ -93,7 +93,7 @@ step 04_leanchecker.txt lake env leanchecker DistanceFields DistanceFields.Basic
   DistanceFields.Converse DistanceFields.Audit
 
 {
-  for c in checks/verify_1_hexagons.py checks/verify_2_sharp.py checks/verify_3_fields.py; do
+  for c in checks/verify_1_hexagons.py checks/verify_2_sharp.py checks/verify_3_fields.py checks/verify_4_cubic.py; do
     echo "\$ python3 -I $c"
     echo "inputs: $DIGEST"
     t0=$(date +%s)
@@ -107,7 +107,7 @@ step 04_leanchecker.txt lake env leanchecker DistanceFields DistanceFields.Basic
   done
 } 2>&1 | sanitize > "$LOGS/05_python_checks.txt"
 if grep -q '^FAILED: ' "$LOGS/05_python_checks.txt"; then FAILED=1; fi
-echo "05_python_checks.txt     $(grep -c '^exit status: 0$' "$LOGS/05_python_checks.txt") of 3 checks with exit status 0"
+echo "05_python_checks.txt     $(grep -c '^exit status: 0$' "$LOGS/05_python_checks.txt") of 4 checks with exit status 0"
 
 END_DIGEST="$(inputs digest)"
 echo "inputs at the end of the run: $END_DIGEST" >> "$LOGS/01_environment.txt"

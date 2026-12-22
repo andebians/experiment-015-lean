@@ -2,9 +2,17 @@
 
 Lean 4 package `DistanceFields` for Math Experiments 015, *Sharp degree bounds for fields of
 squared distances in complete bipartite configurations* ([paper/note.pdf](paper/note.pdf),
-version 3 (working draft 7), 21 December 2026). The experiment page, with the review and the revision history,
+version 4 (working draft), 22 December 2026). The experiment page, with the review and the revision history,
 is [math-experiments.bernhard.im/experiments/015](https://math-experiments.bernhard.im/experiments/015/index.html).
 Version 1 is published as [certxiv:2612.00138](https://certxiv.org/abs/certxiv:2612.00138) (commit `9a3011e`) and version 2 as its revision (commit `36da512`); version 3 answers the AI review of version 2.
+
+## New in the version 4 draft
+
+Theorem 5 answers the question left open in Section 9 of version 3. At ranks (5,4),
+integer cross-distances allow infinitely many pairwise nonisomorphic cubic fields.
+The six-by-four example uses lengths 1, 4, 6, 7 and 8. The proof is written.
+The fourth Python check verifies exact coordinates and selected specializations.
+The Lean package is unchanged.
 
 ## What is proved
 
@@ -31,7 +39,7 @@ first defect is one. All statements depend only on the axioms `propext`, `Classi
 `Quot.sound`; there is no `sorry`, no `native_decide` and no axiom of this package.
 
 **Not formalised:** Theorem 3 for dimension above two or prescribed defects, the explicit family
-of Section 6, the ranks and the infinite family of the hexagon example, and the cubic example of
+of Section 6, the ranks and the infinite family of the hexagon example, and the cubic constructions including Theorem 5 of
 Section 9. For these the paper gives written proofs, and `checks/` contains exact finite controls,
 which prove nothing beyond the cases run. The equality `K = ℚ(t)` of Proposition 3.4 is not stated
 in Lean; the Lean theorems give `K ⊆ ℚ(t)` and the conclusions of Theorem 1.
@@ -58,7 +66,7 @@ in Lean; the Lean theorems give `K ⊆ ℚ(t)` and the conclusions of Theorem 1.
 | `DistanceFields/Audit.lean` | `#print axioms` for the main statements |
 | `checks/` | Python checks (standard library only), listed in `certxiv.json`; `nf.py` is their shared exact arithmetic |
 | `paper/` | `note.tex` and `note.pdf` |
-| `logs/` | transcripts of one run of `tools/replay.sh`, see [logs/README.md](logs/README.md) |
+| `logs/` | version 4 verification and archived version 3 transcripts, see [logs/README.md](logs/README.md) |
 | `tools/replay.sh` | writes the transcripts |
 | `verify.sh` | runs all checks |
 
@@ -72,7 +80,7 @@ Lean 4.34.1 (`lean-toolchain`), Mathlib is pinned to commit
 sh verify.sh
 ```
 
-This runs the three Python checks, fetches the Mathlib build cache, builds the package, checks
+This runs the four Python checks, fetches the Mathlib build cache, builds the package, checks
 that every statement listed in `DistanceFields/Audit.lean` depends on the three standard axioms
 only, and replays the sixteen modules of the package with `leanchecker`. Mathlib itself is not
 replayed. The paper is compiled with `tectonic paper/note.tex`.
