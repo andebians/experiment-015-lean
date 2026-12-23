@@ -4,7 +4,7 @@ import DistanceFields
 # Axiom audit
 
 Building this file prints, for each main statement, the axioms its proof depends on.  The output
-of a recorded run is `logs/v4-verify.txt`; for every statement listed below it is
+of a recorded run is `logs/03_axioms.txt`; for every statement listed below it is
 `[propext, Classical.choice, Quot.sound]`, the three standard axioms of Lean 4 and Mathlib.  No
 other axiom occurs; in particular `Lean.ofReduceBool`, which `native_decide` would add, does not.
 -/
@@ -82,3 +82,22 @@ other axiom occurs; in particular `Lean.ofReduceBool`, which `native_decide` wou
 #check DistanceFields.Paper.theorem_5
 #check DistanceFields.Paper.theorem_6
 #check DistanceFields.Planar.sharp
+
+-- Statements added in the final form of version 4.
+#print axioms DistanceFields.Paper.theorem_3
+#print axioms DistanceFields.Paper.theorem_4
+#print axioms DistanceFields.Paper.theorem_5_six_points
+#print axioms DistanceFields.Paper.theorem_5_minimal
+#print axioms DistanceFields.Paper.theorem_5_example
+#print axioms DistanceFields.Paper.theorem_6_sharp
+#print axioms DistanceFields.Paper.theorem_6_sharp_infinite
+#print axioms DistanceFields.HexagonFamily.fresh
+#print axioms DistanceFields.HexagonFamily.exhibits
+#print axioms DistanceFields.IntegerCubic.enlarge
+#check DistanceFields.Paper.theorem_3
+#check DistanceFields.Paper.theorem_4
+#check DistanceFields.Paper.theorem_5_six_points
+#check DistanceFields.Paper.theorem_5_minimal
+#check DistanceFields.Paper.theorem_5_example
+#check DistanceFields.Paper.theorem_6_sharp
+#check DistanceFields.Paper.theorem_6_sharp_infinite

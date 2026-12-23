@@ -1,4 +1,5 @@
 import DistanceFields.CubicSpecialize
+import DistanceFields.CubicEnlarge
 
 /-! Theorem 5. The minimal five-by-four example in infinitely many fields. -/
 set_option autoImplicit false
@@ -43,15 +44,18 @@ private theorem scale_field (A B : Set Plane) (n : ℕ) (hn : 0 < n) :
     exact div_mem (subset_adjoin ℚ _ ⟨_,⟨p,hp,rfl⟩,_,⟨q,hq,rfl⟩,rfl⟩)
       (pow_mem (_root_.natCast_mem _ _) _)
 
-/-- A witness includes the field of *all* squared distances. -/
+/-- A witness includes the field of *all* squared distances. The point `p` is the optional sixth
+point of the first set. -/
 def Exhibits (K : IntermediateField ℚ ℝ) : Prop :=
-  ∃ A B : Set Plane, A.Finite ∧ B.Finite ∧ A.ncard = 5 ∧ B.ncard = 4 ∧
+  ∃ (A B : Set Plane) (p : Plane), (A.Finite ∧ B.Finite ∧ A.ncard = 5 ∧ B.ncard = 4 ∧
     affineSpan ℝ A = ⊤ ∧ affineSpan ℝ B = ⊤ ∧ defect A = 1 ∧ defect B = 2 ∧
-    distField A B = K ∧ ∀ u ∈ A, ∀ v ∈ B, ∃ l : ℕ, 0 < l ∧ sqDist u v = (l:ℝ)^2
+    distField A B = K ∧ ∀ u ∈ A, ∀ v ∈ B, ∃ l : ℕ, 0 < l ∧ sqDist u v = (l:ℝ)^2) ∧
+    p ∉ A ∧ defect (insert p A) = 1 ∧ distField (insert p A) B = K ∧
+    ∀ u ∈ insert p A, ∀ v ∈ B, ∃ l : ℕ, 0 < l ∧ sqDist u v = (l:ℝ)^2
 
 private theorem exhibit (m n : ℕ) (hn : 0 < n) (q : ℚ) (hq : q ≠ 0) (he : (n:ℝ)*q = m)
-    (t : ℝ) (ht : 0 < t) (hs : 0 < k q*t+d q) (hp : P q t = 0) :
-    Exhibits ℚ⟮t⟯ := by
+    (t : ℝ) (ht : 0 < t) (hs : 0 < k q*t+d q) (hp : P q t = 0)
+    (deg : finrank ℚ ℚ⟮t⟯ = 3) : Exhibits ℚ⟮t⟯ := by
   let x := Real.sqrt t
   let y := Real.sqrt (k q*t+d q)
   have hx : x ≠ 0 := (Real.sqrt_pos.mpr ht).ne'
@@ -63,15 +67,9 @@ private theorem exhibit (m n : ℕ) (hn : 0 < n) (q : ℚ) (hq : q ≠ 0) (he : 
   have hb : 12*(q:ℝ)^2/y ≠ 0 := div_ne_zero (by positivity) hy
   have ha : 5/x ≠ 0 := div_ne_zero (by norm_num) hx
   have nv : (n:ℝ) ≠ 0 := by positivity
-  refine ⟨side (n*x) (n*y) (3*q^2/4), rect (n*(5/x)) (n*(12*q^2/y)),
-    (Set.finite_range _).insert _,Set.finite_range _,
-    side_card (mul_ne_zero nv hx) (mul_ne_zero nv hy) hc,
-    rect_card (mul_ne_zero nv ha) (mul_ne_zero nv hb),
-    spans (mul_ne_zero nv hx) (mul_ne_zero nv hy) hc,
-    rect_span (mul_ne_zero nv ha) (mul_ne_zero nv hb),
-    rank_five (mul_ne_zero nv hx) (mul_ne_zero nv hy) hc,
-    rank_rectangle (mul_ne_zero nv ha) (mul_ne_zero nv hb), ?_,?_⟩
-  · rw [scaled_side,scaled_rect,scale_field _ _ _ hn,← ex]
+  have spB := rect_span (mul_ne_zero nv ha) (mul_ne_zero nv hb)
+  have fld : distField (side (n*x) (n*y) (3*q^2/4)) (rect (n*(5/x)) (n*(12*q^2/y))) = ℚ⟮t⟯ := by
+    rw [scaled_side,scaled_rect,scale_field _ _ _ hn,← ex]
     apply field_eq hx hy
     all_goals
       simp only [ex,ey,k,d]
@@ -79,7 +77,9 @@ private theorem exhibit (m n : ℕ) (hn : 0 < n) (q : ℚ) (hq : q ≠ 0) (he : 
       have htF : t ∈ ℚ⟮t⟯ := mem_adjoin_simple_self _ _
       repeat' first | assumption | apply sub_mem | apply add_mem | apply div_mem | apply mul_mem |
         apply pow_mem | apply one_mem | (solve | norm_num)
-  · rw [scaled_side,scaled_rect]
+  have cross : ∀ u ∈ side (n*x) (n*y) (3*q^2/4), ∀ v ∈ rect (n*(5/x)) (n*(12*q^2/y)),
+      ∃ l : ℕ, 0 < l ∧ sqDist u v = (l:ℝ)^2 := by
+    rw [scaled_side,scaled_rect]
     rintro _ ⟨u,hu,rfl⟩ _ ⟨v,hv,rfl⟩
     have h := lengths (z := (q:ℝ)) hx hy (by rw [ex,ey]) (by rw [ex]; exact hp) hu hv
     obtain ⟨l,hl⟩ := scaled he h
@@ -92,6 +92,22 @@ private theorem exhibit (m n : ℕ) (hn : 0 < n) (q : ℚ) (hq : q ≠ 0) (he : 
       simp [sqDist,Fin.sum_univ_two]; ring
     rw [sm] at hl
     simp [Nat.ne_of_gt hn,zz] at hl
+  have six := enlarge (mul_ne_zero nv hx) (mul_ne_zero nv hy) hc spB cross (by
+    rw [fld,mul_pow,ex]
+    exact mul_mem (pow_mem (_root_.natCast_mem _ _) _) (mem_adjoin_simple_self _ _)) (by
+    rw [fld]
+    intro h
+    rw [IntermediateField.finrank_eq_one_iff.mpr h] at deg
+    omega)
+  rw [fld] at six
+  refine ⟨side (n*x) (n*y) (3*q^2/4), rect (n*(5/x)) (n*(12*q^2/y)), _,
+    ⟨(Set.finite_range _).insert _,Set.finite_range _,
+    side_card (mul_ne_zero nv hx) (mul_ne_zero nv hy) hc,
+    rect_card (mul_ne_zero nv ha) (mul_ne_zero nv hb),
+    spans (mul_ne_zero nv hx) (mul_ne_zero nv hy) hc,
+    rect_span (mul_ne_zero nv ha) (mul_ne_zero nv hb),
+    rank_five (mul_ne_zero nv hx) (mul_ne_zero nv hy) hc,
+    rank_rectangle (mul_ne_zero nv ha) (mul_ne_zero nv hb), fld, cross⟩, six⟩
 
 private theorem next_field (M : ℕ) (hM : M ≠ 0) :
     ∃ (K : IntermediateField ℚ ℝ) (u : ℤ) (p : ℕ), Exhibits K ∧ Certified K u ∧
@@ -105,8 +121,9 @@ private theorem next_field (M : ℕ) (hM : M ≠ 0) :
     rw [eq,le_div_iff₀ hn0,one_mul]; exact_mod_cast low) (by
     rw [eq,← mul_div_assoc,div_le_iff₀ hn0]; exact_mod_cast high)
   have he : (n:ℝ)*q = m := by rw [eq,mul_div_cancel₀ _ hn0.ne']
-  exact ⟨ℚ⟮t⟯,_,p,exhibit m n hn' q (by unfold q; positivity) he t ht hs h,
-    certify m n hm hn hn' (by rw [← eq]; exact h),hp,out,div,ndiv⟩
+  have cert := certify m n hm hn hn' (t := t) (by rw [← eq]; exact h)
+  exact ⟨ℚ⟮t⟯,_,p,exhibit m n hn' q (by unfold q; positivity) he t ht hs h cert.1,
+    cert,hp,out,div,ndiv⟩
 
 private theorem separate {K L : IntermediateField ℚ ℝ} {u v : ℤ}
     (hK : Certified K u) (hL : Certified L v)
@@ -124,19 +141,23 @@ private theorem separate {K L : IntermediateField ℚ ℝ} {u v : ℤ}
 
 private theorem all_real {K : IntermediateField ℚ ℝ} (h : Exhibits K) :
     ∀ σ : K →+* ℂ, ∀ x, (σ x).im = 0 := by
-  obtain ⟨A,B,_,_,_,_,a,b,dA,_,rfl,cross⟩ := h
+  obtain ⟨A,B,_,⟨_,_,_,_,a,b,dA,_,rfl,cross⟩,_⟩ := h
   refine (main_theorem A B a b ?_ dA.le).2.2
   intro u hu v hv
   obtain ⟨l,_,hl⟩ := cross u hu v hv
   exact ⟨(l:ℚ)^2,by simpa using hl⟩
 
-/-- Infinitely many pairwise nonisomorphic totally real cubic fields, realised
-by integer edges on the minimal number of vertices for the ranks (5,4). -/
-theorem infinitely_many :
+/-- Infinitely many pairwise nonisomorphic totally real cubic fields, realised by integer edges
+on the minimal number of vertices for the ranks (5,4), together with a sixth point `p` that can be
+added to the first set without changing its defect, the field or integrality of the lengths. -/
+theorem infinitely_many_six :
     ∃ K : ℕ → IntermediateField ℚ ℝ,
-      (∀ i, (∃ A B : Set (Fin 2 → ℝ), A.Finite ∧ B.Finite ∧ A.ncard = 5 ∧ B.ncard = 4 ∧
+      (∀ i, (∃ (A B : Set (Fin 2 → ℝ)) (p : Fin 2 → ℝ),
+        (A.Finite ∧ B.Finite ∧ A.ncard = 5 ∧ B.ncard = 4 ∧
         affineSpan ℝ A = ⊤ ∧ affineSpan ℝ B = ⊤ ∧ defect A = 1 ∧ defect B = 2 ∧
         distField A B = K i ∧ ∀ u ∈ A, ∀ v ∈ B, ∃ l : ℕ, 0 < l ∧ sqDist u v = (l:ℝ)^2) ∧
+        p ∉ A ∧ defect (insert p A) = 1 ∧ distField (insert p A) B = K i ∧
+        ∀ u ∈ insert p A, ∀ v ∈ B, ∃ l : ℕ, 0 < l ∧ sqDist u v = (l:ℝ)^2) ∧
         finrank ℚ (K i) = 3 ∧ (∀ σ : K i →+* ℂ, ∀ x, (σ x).im = 0)) ∧
       ∀ i j, i ≠ j → IsEmpty (K i ≃+* K j) := by
   classical
@@ -160,4 +181,18 @@ theorem infinitely_many :
   rcases lt_or_gt_of_ne hij with lt | gt
   · exact ⟨fun e => (hnew i j lt).false e.symm⟩
   · exact hnew j i gt
+
+/-- Infinitely many pairwise nonisomorphic totally real cubic fields, realised
+by integer edges on the minimal number of vertices for the ranks (5,4). -/
+theorem infinitely_many :
+    ∃ K : ℕ → IntermediateField ℚ ℝ,
+      (∀ i, (∃ A B : Set (Fin 2 → ℝ), A.Finite ∧ B.Finite ∧ A.ncard = 5 ∧ B.ncard = 4 ∧
+        affineSpan ℝ A = ⊤ ∧ affineSpan ℝ B = ⊤ ∧ defect A = 1 ∧ defect B = 2 ∧
+        distField A B = K i ∧ ∀ u ∈ A, ∀ v ∈ B, ∃ l : ℕ, 0 < l ∧ sqDist u v = (l:ℝ)^2) ∧
+        finrank ℚ (K i) = 3 ∧ (∀ σ : K i →+* ℂ, ∀ x, (σ x).im = 0)) ∧
+      ∀ i j, i ≠ j → IsEmpty (K i ≃+* K j) := by
+  obtain ⟨K,h,hne⟩ := infinitely_many_six
+  refine ⟨K,fun i => ⟨?_,(h i).2⟩,hne⟩
+  obtain ⟨A,B,_,hA,_⟩ := (h i).1
+  exact ⟨A,B,hA⟩
 end DistanceFields.IntegerCubic

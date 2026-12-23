@@ -21,10 +21,12 @@ out="$(lake env lean DistanceFields/Audit.lean)"
 printf '%s\n' "$out"
 n="$(printf '%s\n' "$out" | grep -c 'depends on axioms' || true)"
 bad="$(printf '%s\n' "$out" | grep 'depends on axioms' | grep -vc 'depends on axioms: \[propext, Classical.choice, Quot.sound\]$' || true)"
-if [ "$n" -lt 55 ] || [ "$bad" -ne 0 ]; then
+if [ "$n" -lt 65 ] || [ "$bad" -ne 0 ]; then
   echo "axiom check failed: $n statements, $bad with other axioms"
   exit 1
 fi
+echo "== axioms of every theorem"
+lake env lean tools/AllAxioms.lean
 if grep -rnE '\bsorry\b|native_decide|^axiom ' DistanceFields.lean DistanceFields --include='*.lean' | grep -v 'Audit.lean'; then
   echo "forbidden token found"
   exit 1
