@@ -1,4 +1,4 @@
-import DistanceFields.IntegerCubic
+import DistanceFields.CubicInfinite
 import DistanceFields.Basic
 import DistanceFields.Linear
 import DistanceFields.Pencil
@@ -47,6 +47,8 @@ complete bipartite configurations* (Math Experiments 015, `paper/note.pdf`).
 * `DistanceFields/Poles.lean`: every totally real field of degree `k + 1 ≥ 2` has a generator
   `θ` with `θ + ∑ ρ_i / (θ - s_i) ∈ ℚ` for rational poles `s_i < θ` and positive rational
   residues `ρ_i`, one of them a square (`exists_poles`).
+* `DistanceFields/IntegerCubic.lean` and `DistanceFields/Cubic*.lean`: the integer-length
+  construction and the infinitude of pairwise nonisomorphic cubic fields (Theorem 5).
 * `DistanceFields/Converse.lean`: Theorem 2 (`converse`).
 * `DistanceFields/Audit.lean`: `#print axioms` for the statements below and the main lemmas.
 

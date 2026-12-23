@@ -72,7 +72,12 @@ fresh prime 383 parameter 4988452835/4987426001
 25 CRT steps verified. Each configuration checks 45 pairs and both sizes.
 Lean (version 4.34.1, arm64-apple-darwin24.6.0, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
 == lake build
-ℹ [8940/8941] Replayed DistanceFields.Audit
+✔ [8939/8945] Built DistanceFields.CubicPrimes (3.1s)
+✔ [8940/8945] Built DistanceFields.CubicClasses (11s)
+✔ [8941/8945] Built DistanceFields.CubicSpecialize (5.7s)
+✔ [8942/8945] Built DistanceFields.CubicInfinite (5.6s)
+✔ [8943/8945] Built DistanceFields (5.1s)
+ℹ [8944/8945] Built DistanceFields.Audit (4.5s)
 info: DistanceFields/Audit.lean:13:0: 'DistanceFields.Paper.theorem_1' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: DistanceFields/Audit.lean:14:0: 'DistanceFields.Paper.theorem_1_part_1' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: DistanceFields/Audit.lean:15:0: 'DistanceFields.Paper.theorem_1_euclidean' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -171,7 +176,29 @@ info: DistanceFields/Audit.lean:61:0: DistanceFields.IntegerCubic.integer_exampl
                   DistanceFields.defect B = 2 ∧
                     Module.finrank ℚ ↥(DistanceFields.distField A B) = 3 ∧
                       ∀ u ∈ A, ∀ v ∈ B, ∃ l, DistanceFields.sqDist u v = ↑l ^ 2
-Build completed successfully (8941 jobs).
+info: DistanceFields/Audit.lean:64:0: 'DistanceFields.IntegerCubic.basis_disc' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DistanceFields/Audit.lean:65:0: 'DistanceFields.IntegerCubic.disc_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DistanceFields/Audit.lean:66:0: 'DistanceFields.IntegerCubic.choose_params' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DistanceFields/Audit.lean:67:0: 'DistanceFields.IntegerCubic.different' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DistanceFields/Audit.lean:68:0: 'DistanceFields.IntegerCubic.certify' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DistanceFields/Audit.lean:69:0: 'DistanceFields.IntegerCubic.infinitely_many' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DistanceFields/Audit.lean:70:0: DistanceFields.IntegerCubic.infinitely_many :
+  ∃ K,
+    (∀ (i : ℕ),
+        (∃ A B,
+            A.Finite ∧
+              B.Finite ∧
+                A.ncard = 5 ∧
+                  B.ncard = 4 ∧
+                    affineSpan ℝ A = ⊤ ∧
+                      affineSpan ℝ B = ⊤ ∧
+                        DistanceFields.defect A = 1 ∧
+                          DistanceFields.defect B = 2 ∧
+                            DistanceFields.distField A B = K i ∧
+                              ∀ u ∈ A, ∀ v ∈ B, ∃ l, DistanceFields.sqDist u v = ↑l ^ 2) ∧
+          Module.finrank ℚ ↥(K i) = 3 ∧ ∀ (σ : ↥(K i) →+* ℂ) (x : ↥(K i)), (σ x).im = 0) ∧
+      ∀ (i j : ℕ), i ≠ j → IsEmpty (↥(K i) ≃+* ↥(K j))
+Build completed successfully (8945 jobs).
 == axioms
 'DistanceFields.Paper.theorem_1' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DistanceFields.Paper.theorem_1_part_1' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -271,7 +298,30 @@ DistanceFields.IntegerCubic.integer_example :
                   DistanceFields.defect B = 2 ∧
                     Module.finrank ℚ ↥(DistanceFields.distField A B) = 3 ∧
                       ∀ u ∈ A, ∀ v ∈ B, ∃ l, DistanceFields.sqDist u v = ↑l ^ 2
+'DistanceFields.IntegerCubic.basis_disc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistanceFields.IntegerCubic.disc_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistanceFields.IntegerCubic.choose_params' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistanceFields.IntegerCubic.different' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistanceFields.IntegerCubic.certify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistanceFields.IntegerCubic.infinitely_many' depends on axioms: [propext, Classical.choice, Quot.sound]
+DistanceFields.IntegerCubic.infinitely_many :
+  ∃ K,
+    (∀ (i : ℕ),
+        (∃ A B,
+            A.Finite ∧
+              B.Finite ∧
+                A.ncard = 5 ∧
+                  B.ncard = 4 ∧
+                    affineSpan ℝ A = ⊤ ∧
+                      affineSpan ℝ B = ⊤ ∧
+                        DistanceFields.defect A = 1 ∧
+                          DistanceFields.defect B = 2 ∧
+                            DistanceFields.distField A B = K i ∧
+                              ∀ u ∈ A, ∀ v ∈ B, ∃ l, DistanceFields.sqDist u v = ↑l ^ 2) ∧
+          Module.finrank ℚ ↥(K i) = 3 ∧ ∀ (σ : ↥(K i) →+* ℂ) (x : ↥(K i)), (σ x).im = 0) ∧
+      ∀ (i j : ℕ), i ≠ j → IsEmpty (↥(K i) ≃+* ↥(K j))
 == leanchecker
+replaying DistanceFields.CubicInfinite
 replaying DistanceFields.Geometry
 replaying DistanceFields.Defect
 replaying DistanceFields.Dense
@@ -282,8 +332,11 @@ replaying DistanceFields.Examples
 replaying DistanceFields.Basic
 replaying DistanceFields.Converse
 replaying DistanceFields.Quadric
+replaying DistanceFields.CubicSpecialize
+replaying DistanceFields.CubicClasses
 replaying DistanceFields.Transfer
 replaying DistanceFields.Poles
+replaying DistanceFields.CubicPrimes
 replaying DistanceFields.Linear
 replaying DistanceFields.Audit
 replaying DistanceFields.Main

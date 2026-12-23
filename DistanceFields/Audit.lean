@@ -59,3 +59,12 @@ other axiom occurs; in particular `Lean.ofReduceBool`, which `native_decide` wou
 #print axioms DistanceFields.IntegerCubic.mod17
 #print axioms DistanceFields.IntegerCubic.integer_example
 #check DistanceFields.IntegerCubic.integer_example
+
+-- Theorem 5, including the infinitude of field isomorphism classes.
+#print axioms DistanceFields.IntegerCubic.basis_disc
+#print axioms DistanceFields.IntegerCubic.disc_transfer
+#print axioms DistanceFields.IntegerCubic.choose_params
+#print axioms DistanceFields.IntegerCubic.different
+#print axioms DistanceFields.IntegerCubic.certify
+#print axioms DistanceFields.IntegerCubic.infinitely_many
+#check DistanceFields.IntegerCubic.infinitely_many

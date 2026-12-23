@@ -1,8 +1,8 @@
 # Transcripts
 
 The current `v4-verify.txt` records `SKIP_FETCH=1 sh verify.sh` after the review.
-The command runs four Python checks, an incremental Lean build, an audit of 39
-declarations and a kernel replay with the list of all 17 modules compared to the
+The command runs four Python checks, an incremental Lean build, an audit of 45
+declarations and a kernel replay with the list of all 21 modules compared to the
 source tree. The dependency cache was already populated.
 
 The numbered files are retained from version 3 (659dfb2). A fresh run of
