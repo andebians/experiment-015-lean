@@ -4,7 +4,7 @@ import DistanceFields
 # Axiom audit
 
 Building this file prints, for each main statement, the axioms its proof depends on.  The output
-of a recorded run is `logs/03_axioms.txt`; for every statement listed below it is
+of a recorded run is `logs/v4-verify.txt`; for every statement listed below it is
 `[propext, Classical.choice, Quot.sound]`, the three standard axioms of Lean 4 and Mathlib.  No
 other axiom occurs; in particular `Lean.ofReduceBool`, which `native_decide` would add, does not.
 -/
@@ -68,3 +68,17 @@ other axiom occurs; in particular `Lean.ofReduceBool`, which `native_decide` wou
 #print axioms DistanceFields.IntegerCubic.certify
 #print axioms DistanceFields.IntegerCubic.infinitely_many
 #check DistanceFields.IntegerCubic.infinitely_many
+
+#print axioms DistanceFields.IntegerCubic.min_size
+#print axioms DistanceFields.IntegerCubic.edge_values
+#print axioms DistanceFields.Paper.theorem_5
+#print axioms DistanceFields.Planar.rank_five
+#print axioms DistanceFields.Planar.triple_length
+#print axioms DistanceFields.Planar.from_triangle
+#print axioms DistanceFields.Planar.collinear
+#print axioms DistanceFields.Planar.two_bound
+#print axioms DistanceFields.Paper.theorem_6
+#print axioms DistanceFields.Planar.sharp
+#check DistanceFields.Paper.theorem_5
+#check DistanceFields.Paper.theorem_6
+#check DistanceFields.Planar.sharp

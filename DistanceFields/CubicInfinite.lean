@@ -47,7 +47,7 @@ private theorem scale_field (A B : Set Plane) (n : ℕ) (hn : 0 < n) :
 def Exhibits (K : IntermediateField ℚ ℝ) : Prop :=
   ∃ A B : Set Plane, A.Finite ∧ B.Finite ∧ A.ncard = 5 ∧ B.ncard = 4 ∧
     affineSpan ℝ A = ⊤ ∧ affineSpan ℝ B = ⊤ ∧ defect A = 1 ∧ defect B = 2 ∧
-    distField A B = K ∧ ∀ u ∈ A, ∀ v ∈ B, ∃ l : ℕ, sqDist u v = (l:ℝ)^2
+    distField A B = K ∧ ∀ u ∈ A, ∀ v ∈ B, ∃ l : ℕ, 0 < l ∧ sqDist u v = (l:ℝ)^2
 
 private theorem exhibit (m n : ℕ) (hn : 0 < n) (q : ℚ) (hq : q ≠ 0) (he : (n:ℝ)*q = m)
     (t : ℝ) (ht : 0 < t) (hs : 0 < k q*t+d q) (hp : P q t = 0) :
@@ -81,7 +81,17 @@ private theorem exhibit (m n : ℕ) (hn : 0 < n) (q : ℚ) (hq : q ≠ 0) (he : 
         apply pow_mem | apply one_mem | (solve | norm_num)
   · rw [scaled_side,scaled_rect]
     rintro _ ⟨u,hu,rfl⟩ _ ⟨v,hv,rfl⟩
-    exact scaled he (lengths hx hy (by rw [ex,ey]) (by rw [ex]; exact hp) hu hv)
+    have h := lengths (z := (q:ℝ)) hx hy (by rw [ex,ey]) (by rw [ex]; exact hp) hu hv
+    obtain ⟨l,hl⟩ := scaled he h
+    refine ⟨l,Nat.pos_of_ne_zero ?_,hl⟩
+    rintro rfl
+    have zz : sqDist u v ≠ 0 := by
+      simp only [Set.mem_insert_iff,Set.mem_singleton_iff] at h
+      rcases h with h|h|h|h|h|h <;> rw [h] <;> positivity
+    have sm : sqDist ((n:ℝ) • u) ((n:ℝ) • v) = (n:ℝ)^2 * sqDist u v := by
+      simp [sqDist,Fin.sum_univ_two]; ring
+    rw [sm] at hl
+    simp [Nat.ne_of_gt hn,zz] at hl
 
 private theorem next_field (M : ℕ) (hM : M ≠ 0) :
     ∃ (K : IntermediateField ℚ ℝ) (u : ℤ) (p : ℕ), Exhibits K ∧ Certified K u ∧
@@ -117,7 +127,7 @@ private theorem all_real {K : IntermediateField ℚ ℝ} (h : Exhibits K) :
   obtain ⟨A,B,_,_,_,_,a,b,dA,_,rfl,cross⟩ := h
   refine (main_theorem A B a b ?_ dA.le).2.2
   intro u hu v hv
-  obtain ⟨l,hl⟩ := cross u hu v hv
+  obtain ⟨l,_,hl⟩ := cross u hu v hv
   exact ⟨(l:ℚ)^2,by simpa using hl⟩
 
 /-- Infinitely many pairwise nonisomorphic totally real cubic fields, realised
@@ -126,7 +136,7 @@ theorem infinitely_many :
     ∃ K : ℕ → IntermediateField ℚ ℝ,
       (∀ i, (∃ A B : Set (Fin 2 → ℝ), A.Finite ∧ B.Finite ∧ A.ncard = 5 ∧ B.ncard = 4 ∧
         affineSpan ℝ A = ⊤ ∧ affineSpan ℝ B = ⊤ ∧ defect A = 1 ∧ defect B = 2 ∧
-        distField A B = K i ∧ ∀ u ∈ A, ∀ v ∈ B, ∃ l : ℕ, sqDist u v = (l:ℝ)^2) ∧
+        distField A B = K i ∧ ∀ u ∈ A, ∀ v ∈ B, ∃ l : ℕ, 0 < l ∧ sqDist u v = (l:ℝ)^2) ∧
         finrank ℚ (K i) = 3 ∧ (∀ σ : K i →+* ℂ, ∀ x, (σ x).im = 0)) ∧
       ∀ i j, i ≠ j → IsEmpty (K i ≃+* K j) := by
   classical

@@ -1,3 +1,5 @@
+import DistanceFields.PlanarSharp
+import DistanceFields.CubicEdges
 import DistanceFields.CubicInfinite
 import DistanceFields.Basic
 import DistanceFields.Linear
@@ -52,6 +54,9 @@ complete bipartite configurations* (Math Experiments 015, `paper/note.pdf`).
 * `DistanceFields/Converse.lean`: Theorem 2 (`converse`).
 * `DistanceFields/Audit.lean`: `#print axioms` for the statements below and the main lemmas.
 
+* `DistanceFields/CubicEdges.lean`: exact length set and minimum cardinalities.
+* `DistanceFields/Planar*.lean`: Theorem 6 and the sharp quartic example.
+
 This file restates the formalised results of the manuscript in one place.  Each proof refers to the
 theorem that proves it.  To check what is proved it suffices to read this file and the definitions
 it uses: `DistanceFields.hcoord`, `quadFun`, `vanishing`, `defect`, `sqDist` and `distField` in
@@ -60,8 +65,7 @@ it uses: `DistanceFields.hcoord`, `quadFun`, `vanishing`, `defect`, `sqDist` and
 `DistanceFields/Examples.lean`.
 
 Not formalised: Theorem 3 beyond the plane and beyond the statement `theorem_3_plane` below, the
-explicit family of Section 6, the infinite family of quadratic fields in Theorem 4, and the cubic
-example.
+explicit family of Section 6, the infinite family of quadratic fields in Theorem 4, Example 9.1, the optional sixth point and Ivory interpretation, and the supplementary cyclic example.
 -/
 
 namespace DistanceFields.Paper
@@ -200,5 +204,25 @@ theorem hexagons_field :
     Hexagons.field = IntermediateField.adjoin ℚ {Real.sqrt 9361} ∧
       Module.finrank ℚ Hexagons.field = 2 :=
   ⟨Hexagons.field_eq, Hexagons.field_degree⟩
+
+/-- Theorem 5. The minimal configuration in infinitely many isomorphism classes. -/
+theorem theorem_5 :
+    ∃ K : ℕ → IntermediateField ℚ ℝ,
+      (∀ i, (∃ A B : Set (Fin 2 → ℝ), A.Finite ∧ B.Finite ∧ A.ncard = 5 ∧ B.ncard = 4 ∧
+        affineSpan ℝ A = ⊤ ∧ affineSpan ℝ B = ⊤ ∧ defect A = 1 ∧ defect B = 2 ∧
+        distField A B = K i ∧ ∀ u ∈ A, ∀ v ∈ B, ∃ l : ℕ, 0 < l ∧ sqDist u v = (l:ℝ)^2) ∧
+        Module.finrank ℚ (K i) = 3 ∧ (∀ σ : K i →+* ℂ, ∀ x, (σ x).im = 0)) ∧
+      ∀ i j, i ≠ j → IsEmpty (K i ≃+* K j) :=
+  IntegerCubic.infinitely_many
+
+/-- Theorem 6. The embedding is the five-point hypothesis, also for infinite A. -/
+theorem theorem_6 (A B : Set (Fin 2 → ℝ)) (ha : affineSpan ℝ A = ⊤) (hb : affineSpan ℝ B = ⊤)
+    (five : Fin 5 ↪ A) (cross : ∀ x ∈ A, ∀ y ∈ B, ∃ q : ℚ, sqDist x y = q) :
+    FiniteDimensional ℚ (distField A B) ∧ Module.finrank ℚ (distField A B) ≤ 4 ∧
+    (∀ σ : distField A B →+* ℂ, ∀ x, (σ x).im = 0) ∧
+    (Module.finrank ℚ (distField A B) = 4 →
+      ∃ u v : ℝ, u^2 ∈ (⊥ : IntermediateField ℚ ℝ) ∧ v^2 ∈ (⊥ : IntermediateField ℚ ℝ) ∧
+        distField A B = IntermediateField.adjoin ℚ {u,v}) :=
+  Planar.bound A B ha hb five cross
 
 end DistanceFields.Paper

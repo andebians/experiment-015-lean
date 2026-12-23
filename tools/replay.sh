@@ -6,8 +6,8 @@
 #                        the other dependencies are not rebuilt)
 #   03_axioms.txt        lean DistanceFields/Audit.lean: #print axioms and #check of the main
 #                        statements
-#   04_leanchecker.txt   leanchecker on the twenty-one modules of the package
-#   05_python_checks.txt the four checks listed in certxiv.json
+#   04_leanchecker.txt   leanchecker on the twenty-six modules of the package
+#   05_python_checks.txt the five checks listed in certxiv.json
 # Every transcript starts with its command; the next line records the digest of the input files
 # (the SHA-256 of the list of their checksums in 01_environment.txt).
 # Usage: tools/replay.sh, in a clone where `lake exe cache get` has been run.  Needs elan and
@@ -91,10 +91,12 @@ step 04_leanchecker.txt lake env leanchecker DistanceFields DistanceFields.Basic
   DistanceFields.Geometry DistanceFields.Main DistanceFields.Examples DistanceFields.Quadric \
   DistanceFields.Defect DistanceFields.Dense DistanceFields.Sides DistanceFields.Poles \
   DistanceFields.Converse DistanceFields.IntegerCubic DistanceFields.CubicClasses DistanceFields.CubicPrimes \
-  DistanceFields.CubicSpecialize DistanceFields.CubicInfinite DistanceFields.Audit
+  DistanceFields.CubicSpecialize DistanceFields.CubicInfinite DistanceFields.CubicEdges \
+  DistanceFields.PlanarRank DistanceFields.PlanarMetric DistanceFields.PlanarBound \
+  DistanceFields.PlanarSharp DistanceFields.Audit
 
 {
-  for c in checks/verify_1_hexagons.py checks/verify_2_sharp.py checks/verify_3_fields.py checks/verify_4_cubic.py; do
+  for c in checks/verify_1_hexagons.py checks/verify_2_sharp.py checks/verify_3_fields.py checks/verify_4_cubic.py checks/verify_5_planar.py; do
     echo "\$ python3 -I $c"
     echo "inputs: $DIGEST"
     t0=$(date +%s)
@@ -108,7 +110,7 @@ step 04_leanchecker.txt lake env leanchecker DistanceFields DistanceFields.Basic
   done
 } 2>&1 | sanitize > "$LOGS/05_python_checks.txt"
 if grep -q '^FAILED: ' "$LOGS/05_python_checks.txt"; then FAILED=1; fi
-echo "05_python_checks.txt     $(grep -c '^exit status: 0$' "$LOGS/05_python_checks.txt") of 4 checks with exit status 0"
+echo "05_python_checks.txt     $(grep -c '^exit status: 0$' "$LOGS/05_python_checks.txt") of 5 checks with exit status 0"
 
 END_DIGEST="$(inputs digest)"
 echo "inputs at the end of the run: $END_DIGEST" >> "$LOGS/01_environment.txt"
