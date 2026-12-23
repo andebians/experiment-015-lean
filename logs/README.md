@@ -1,6 +1,12 @@
 # Transcripts
 
-The file v4-verify.txt records the version 4 draft run of SKIP_FETCH=1 sh verify.sh with four Python checks and an incremental Lean build. The numbered files below are retained from version 3 (659dfb2). A fresh run of tools/replay.sh replaces them with logs for the current checkout including the fourth check.
+The current `v4-verify.txt` records `SKIP_FETCH=1 sh verify.sh` after the review.
+The command runs four Python checks, an incremental Lean build, an audit of 39
+declarations and a kernel replay with the list of all 17 modules compared to the
+source tree. The dependency cache was already populated.
+
+The numbered files are retained from version 3 (659dfb2). A fresh run of
+`tools/replay.sh` replaces them with logs for the current checkout including the fourth check.
 
 ## Version 3 archive
 

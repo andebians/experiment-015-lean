@@ -1,6 +1,6 @@
 """Theorem 5. Exact finite controls, independent of the infinitude argument."""
 from fractions import Fraction as Q
-from itertools import product
+from itertools import product, combinations
 from math import isqrt
 from pathlib import Path
 import sys
@@ -35,6 +35,16 @@ def square(x):
     return x >= 0 and all(isqrt(n)**2 == n for n in (x.numerator, x.denominator))
 
 
+def H(z):
+    return evaluate([2560000, -166656000, 1259099904, -2580885760,
+                     2085261552, -634168440, 38900169], z*z)
+
+
+# Both sides have degree at most 16. These distinct evaluations prove the identity.
+for arg in map(Q, range(17)):
+    assert disc(coeff(arg)) == (24*(5*arg**2-4))**2 * H(arg)
+
+
 def verify(z):
     f = coeff(z)
     residues = [mod17(evaluate(f, i)) for i in range(17)]
@@ -57,6 +67,9 @@ def verify(z):
     for S, r in [(A,5), (B,4)]:
         assert rank([[1,x,y] for x,y in S]) == 3
         assert rank([qrow(p) for p in S]) == r
+    for minimal in (A[:1]+A[2:], A[1:]):
+        assert rank([qrow(p) for p in minimal]) == 5
+        assert rank([[1,x,y] for x,y in minimal]) == 3
     # Express both sets in the same orthogonal basis of squared norms t,s.
     # No appeal to the simplified cross-distance formula in the paper.
     U = [(K.c(x), K.c(y)) for x,y in A]
@@ -72,12 +85,30 @@ def verify(z):
     g = distance2(U[0], U[1])
     assert g == K.sc(4,t) and rank([K.c(1),g,K.mul(g,g)]) == 3
     n = z.denominator
+    scaled = [tuple(K.sc(n, a) for a in P) for P in U+V]
+    for i, j in combinations(range(10), 2):
+        w = distance2(scaled[i], scaled[j])
+        assert w == K.sc(n*n, distance2((U+V)[i], (U+V)[j]))
+        assert w != K.c(0)
+        # Independent internal formulas in the power basis.
+        if j < 6:
+            du, dv = (a-b for a,b in zip(A[i],A[j]))
+            assert w == K.add(K.sc((n*du)**2,t), K.sc((n*dv)**2,s))
+        elif i >= 6:
+            du, dv = (a-b for a,b in zip(B[i-6],B[j-6]))
+            assert w == K.add(K.sc((n*du)**2,K.inv(t)), K.sc((n*dv)**2,K.inv(s)))
+    # The horizontal side of B is retained after deleting either axial point.
+    gen = distance2(scaled[6],scaled[8])
+    assert gen == K.sc(100*n*n,K.inv(t))
+    assert rank([K.c(1),gen,K.mul(gen,gen)]) == 3
     for i, P in enumerate(U):
         row = [distance2(P,R) for R in V]
         assert all(K.israt(w) for w in row)
         expected = [4,4,6,6] if i < 2 else [z,4*z,7*z,8*z]
         assert sorted(w[0] for w in row) == [length**2 for length in expected]
         assert all((length*n).denominator == 1 for length in expected)
+        scaled_row = [distance2(scaled[i],R) for R in scaled[6:]]
+        assert sorted(scaled_row) == [K.c((n*length)**2) for length in expected]
         if z == 1:
             print("lengths", *(isqrt(w[0].numerator) for w in row))
     return disc(f)
@@ -95,3 +126,42 @@ for n in range(10000, 10024):
         Ds.append(D)
 print(len(Ds), "distinct discriminant square classes, ranks (5,4), degree 3,",
       24*len(Ds), "integer lengths verified after scaling")
+
+
+# Construct fresh discriminant classes by lifting simple roots, independently
+# of the consecutive denominator sample. All valuations are checked directly.
+def valuation(q,p):
+    assert q
+    n = abs(q.numerator)
+    assert q.denominator % p
+    count = 0
+    while n % p == 0:
+        count += 1
+        n //= p
+    return count
+
+
+old = [D1]
+for p in range(19, 2000):
+    if any(p % i == 0 for i in range(2, isqrt(p)+1)):
+        continue
+    if any(not (q.numerator*q.denominator) % p for q in old):
+        continue
+    r = next((r for r in range(p) if H(r) % p == 0
+              and (5*r*r-4) % p and (H(r+p)-H(r)) % (p*p)), None)
+    if r is None:
+        continue
+    a = r if H(r) % (p*p) else r+p
+    u = 17*((a-1)*pow(17,-1,p*p) % (p*p))
+    n = 1+2000*17*p*p
+    z = 1+Q(u,n)
+    assert mod17(z) == 1 and (z-a).numerator % (p*p) == 0
+    assert valuation(H(z),p) == 1
+    D = verify(z)
+    assert valuation(D,p) == 1 and all(not square(D/q) for q in old)
+    old.append(D)
+    print("fresh prime",p,"parameter",z)
+    if len(old) == 26:
+        break
+assert len(old) == 26
+print("25 CRT steps verified. Each configuration checks 45 pairs and both sizes.")

@@ -44,9 +44,35 @@ lengths 7 1 8 4
 lengths 4 8 1 7
 lengths 8 4 7 1
 24 distinct discriminant square classes, ranks (5,4), degree 3, 576 integer lengths verified after scaling
+fresh prime 23 parameter 17992903/17986001
+fresh prime 37 parameter 46559703/46546001
+fresh prime 61 parameter 126566106/126514001
+fresh prime 73 parameter 181212657/181186001
+fresh prime 109 parameter 403989650/403954001
+fresh prime 113 parameter 434286472/434146001
+fresh prime 137 parameter 638202322/638146001
+fresh prime 163 parameter 903372640/903346001
+fresh prime 167 parameter 948421297/948226001
+fresh prime 173 parameter 1017975097/1017586001
+fresh prime 179 parameter 1089394018/1089394001
+fresh prime 191 parameter 1240682407/1240354001
+fresh prime 197 parameter 1319738935/1319506001
+fresh prime 229 parameter 1783256209/1782994001
+fresh prime 271 parameter 2498169092/2496994001
+fresh prime 277 parameter 2609783578/2608786001
+fresh prime 281 parameter 2685384720/2684674001
+fresh prime 283 parameter 2723106156/2723026001
+fresh prime 293 parameter 2920153853/2918866001
+fresh prime 307 parameter 3204843146/3204466001
+fresh prime 313 parameter 3331533895/3330946001
+fresh prime 331 parameter 3725402730/3725074001
+fresh prime 347 parameter 4094387764/4093906001
+fresh prime 379 parameter 4884512370/4883794001
+fresh prime 383 parameter 4988452835/4987426001
+25 CRT steps verified. Each configuration checks 45 pairs and both sizes.
 Lean (version 4.34.1, arm64-apple-darwin24.6.0, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
 == lake build
-ℹ [8939/8940] Replayed DistanceFields.Audit
+ℹ [8940/8941] Replayed DistanceFields.Audit
 info: DistanceFields/Audit.lean:13:0: 'DistanceFields.Paper.theorem_1' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: DistanceFields/Audit.lean:14:0: 'DistanceFields.Paper.theorem_1_part_1' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: DistanceFields/Audit.lean:15:0: 'DistanceFields.Paper.theorem_1_euclidean' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -127,7 +153,25 @@ info: DistanceFields/Audit.lean:53:0: DistanceFields.Paper.theorem_3_plane : ∃
             2 ≤ DistanceFields.defect A ∧
               2 ≤ DistanceFields.defect B ∧ ∃ x ∈ DistanceFields.distField A B, Transcendental ℚ x
 info: DistanceFields/Audit.lean:54:0: DistanceFields.Paper.hexagons_field : Hexagons.field = ℚ⟮√9361⟯ ∧ Module.finrank ℚ ↥Hexagons.field = 2
-Build completed successfully (8940 jobs).
+info: DistanceFields/Audit.lean:55:0: 'DistanceFields.IntegerCubic.geometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DistanceFields/Audit.lean:56:0: 'DistanceFields.IntegerCubic.scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DistanceFields/Audit.lean:57:0: 'DistanceFields.IntegerCubic.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DistanceFields/Audit.lean:58:0: 'DistanceFields.IntegerCubic.root_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DistanceFields/Audit.lean:59:0: 'DistanceFields.IntegerCubic.mod17' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DistanceFields/Audit.lean:60:0: 'DistanceFields.IntegerCubic.integer_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DistanceFields/Audit.lean:61:0: DistanceFields.IntegerCubic.integer_example :
+  ∃ A B,
+    A.Finite ∧
+      B.Finite ∧
+        A.ncard = 5 ∧
+          B.ncard = 4 ∧
+            affineSpan ℝ A = ⊤ ∧
+              affineSpan ℝ B = ⊤ ∧
+                DistanceFields.defect A = 1 ∧
+                  DistanceFields.defect B = 2 ∧
+                    Module.finrank ℚ ↥(DistanceFields.distField A B) = 3 ∧
+                      ∀ u ∈ A, ∀ v ∈ B, ∃ l, DistanceFields.sqDist u v = ↑l ^ 2
+Build completed successfully (8941 jobs).
 == axioms
 'DistanceFields.Paper.theorem_1' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DistanceFields.Paper.theorem_1_part_1' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -209,5 +253,40 @@ DistanceFields.Paper.theorem_3_plane : ∃ A B,
             2 ≤ DistanceFields.defect A ∧
               2 ≤ DistanceFields.defect B ∧ ∃ x ∈ DistanceFields.distField A B, Transcendental ℚ x
 DistanceFields.Paper.hexagons_field : Hexagons.field = ℚ⟮√9361⟯ ∧ Module.finrank ℚ ↥Hexagons.field = 2
+'DistanceFields.IntegerCubic.geometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistanceFields.IntegerCubic.scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistanceFields.IntegerCubic.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistanceFields.IntegerCubic.root_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistanceFields.IntegerCubic.mod17' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistanceFields.IntegerCubic.integer_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+DistanceFields.IntegerCubic.integer_example :
+  ∃ A B,
+    A.Finite ∧
+      B.Finite ∧
+        A.ncard = 5 ∧
+          B.ncard = 4 ∧
+            affineSpan ℝ A = ⊤ ∧
+              affineSpan ℝ B = ⊤ ∧
+                DistanceFields.defect A = 1 ∧
+                  DistanceFields.defect B = 2 ∧
+                    Module.finrank ℚ ↥(DistanceFields.distField A B) = 3 ∧
+                      ∀ u ∈ A, ∀ v ∈ B, ∃ l, DistanceFields.sqDist u v = ↑l ^ 2
 == leanchecker
+replaying DistanceFields.Geometry
+replaying DistanceFields.Defect
+replaying DistanceFields.Dense
+replaying DistanceFields.Normal
+replaying DistanceFields.Pencil
+replaying DistanceFields.Sides
+replaying DistanceFields.Examples
+replaying DistanceFields.Basic
+replaying DistanceFields.Converse
+replaying DistanceFields.Quadric
+replaying DistanceFields.Transfer
+replaying DistanceFields.Poles
+replaying DistanceFields.Linear
+replaying DistanceFields.Audit
+replaying DistanceFields.Main
+replaying DistanceFields.IntegerCubic
+replaying DistanceFields
 == all steps succeeded

@@ -52,3 +52,10 @@ other axiom occurs; in particular `Lean.ofReduceBool`, which `native_decide` wou
 #check @DistanceFields.Paper.theorem_2
 #check @DistanceFields.Paper.theorem_3_plane
 #check @DistanceFields.Paper.hexagons_field
+#print axioms DistanceFields.IntegerCubic.geometry
+#print axioms DistanceFields.IntegerCubic.scaled
+#print axioms DistanceFields.IntegerCubic.factor
+#print axioms DistanceFields.IntegerCubic.root_one
+#print axioms DistanceFields.IntegerCubic.mod17
+#print axioms DistanceFields.IntegerCubic.integer_example
+#check DistanceFields.IntegerCubic.integer_example
